@@ -140,6 +140,12 @@ All loop guard warning logs automatically redact sensitive credentials:
 
 ---
 
+## Requirements
+
+- DeepSeek Harness (`dsh`) `engines.dsh`: `>=0.2.1-rc.2 <0.4.0-0 || >=0.3.0-alpha.1 <0.4.0-0`.
+- Node.js 20+ runtime (provided by DSH).
+- Access to the npm registry is needed only for optional update checks and one-click updates.
+
 ## 📦 Installation
 
 Install via DeepSeek Harness CLI:
@@ -183,14 +189,14 @@ dsh-agent-loop-guard:
 | `strictTools` | `array` | `[]` | Array of tool names subjected to lower repeat tolerance (e.g. mutating tools). |
 | `strictToolLimit` | `number` | `3` | Maximum repeat count allowed for tools specified in `strictTools`. |
 | `blockExactDuplicates` | `boolean` | `true` | Immediately block consecutive identical calls with zero state change. |
-| `dryRunMode` | `boolean` | `false` | Audit mode: logs violations and tracks telemetry without aborting tool calls. |
+| `dryRunMode` | `boolean` | `false` | Audit mode: logs violations and tracks telemetry without aborting or modifying tool calls. |
 | `assistantOutputGuard` | `boolean` | `true` | Enable real-time detection and cancellation of repetitive assistant output loops. |
 | `maxRepeatedAssistantLines` | `number` | `5` | Threshold of consecutive identical output lines to trigger session cancellation. |
 | `maxRepeatedAssistantBlocks` | `number` | `5` | Threshold of repeated multi-line markdown blocks before aborting generation. |
 | `maxAssistantBlockChars` | `number` | `16384` | Maximum byte length captured for block fingerprinting. |
 | `pseudoToolCallThreshold` | `number` | `3` | Consecutive completed turns with pseudo tool calls and 0 real tools before cancellation (0 = disabled). |
-| `pseudoToolCallPatterns` | `array` | `[]` | Custom regex or string patterns for pseudo tool-call detection. |
-| `stopPatterns` | `array` | `[]` | Custom regex or string patterns for user stop commands. |
+| `pseudoToolCallPatterns` | `array` | `[]` | Slash-delimited regex (`/pattern/flags`) or literal string patterns for pseudo tool-call detection. |
+| `stopPatterns` | `array` | `[]` | Slash-delimited regex (`/pattern/flags`) or literal string patterns for user stop commands. |
 | `oscillationDetection` | `boolean` | `true` | Enable detection of alternating ping-pong cycles across tools (e.g. A ➔ B ➔ A ➔ B). |
 | `maxOscillationRepeats` | `number` | `3` | Maximum cycles of 2-4 step oscillations permitted before loop block. |
 | `payloadBloatGuard` | `boolean` | `true` | Enable truncation and payload guard for oversized tool responses. |
@@ -203,6 +209,7 @@ dsh-agent-loop-guard:
 | `maxReadsPerTarget` | `number` | `6` | Maximum total read operations allowed on a single target per turn. |
 | `maxEditsPerTarget` | `number` | `8` | Maximum edit or write operations allowed on a single target per turn. |
 | `maxTargetAttempts` | `number` | `12` | Maximum total tool operations allowed across all actions for a single target per turn. |
+| `maxTargetDenialsBeforeEscalation` | `number` | `3` | Maximum non-latching target-quota denials on the same target before escalating to text-only mode. |
 
 ---
 
@@ -218,6 +225,10 @@ npm audit --omit=dev --audit-level=high
 ```
 
 ---
+
+## 🖼️ Visual Verification
+
+![Agent Loop Guard settings card v0.3.10 — ready, validation error, and saved states](media/visual-verification.png)
 
 ## 📄 License
 

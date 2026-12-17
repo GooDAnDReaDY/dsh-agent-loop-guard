@@ -1,4 +1,24 @@
 # Changelog
+## 0.3.10 (2026-12-17)
+
+- Security/Trust: апдейтер и `status()` используют цепочку `requestRejection → isTrustedRequest → loopback/private LAN` на DSH 0.3, LAN-обновление снова доступно; GET/HEAD `/update` защищены `isTrustedReadRequest` (Fixes: #185, #198).
+- Settings/UI: карточка сохраняет атомарно через `ConfigForm.mutate(ops, revision)`, проверяет boolean-ответ и `writable`; числовые поля валидируются (пустое значение больше не превращается в `0`); отображаются loading/unavailable/read-only состояния; fetch ограничен таймаутом 15s, `checking` отражает реальное состояние; ошибка clipboard показывается (Fixes: #188, #189, #191, #192).
+- Runtime: `stopPatterns` и `pseudoToolCallPatterns` поддерживают `/regex/flags`; `dryRunMode` не изменяет результат при обрезке payload; слоты снимаются через `ctx.effect`; удалён мёртвый `clearActiveTools`, `byCode.LOOP_GUARD_STEER` инкрементируется (Fixes: #186, #187, #190, #199).
+- Config/Config migration: добавлен `maxTargetDenialsBeforeEscalation` (schema, defaults, presets, UI, README×3) (Fixes: #193).
+- Tooling/Docs: удалён `pretest` (parity-гейт больше не маскирует дрейф), тесты бюджета строк включают серверные модули; status-тесты офлайн через `fetchImpl`/`resetVersionCache`; убран `--config.minimumReleaseAge=0` из `deploy.sh`; `overrides.semver@^7.8.6` закрывает moderate advisory; DESIGN/README/index/docs обновлены (Fixes: #194, #195, #196, #197, #200, #202).
+- Docs/Release: публичное GitHub-зеркало и ветки/worktrees синхронизируются в рамках релиза (Fixes: #201, #203).
+
+## 0.3.9 (2026-12-13)
+
+- Fix: проверка доверия использует гейт, который есть у хоста — `connection.requestRejection` (0.2.x) или `connection.isTrustedRequest` (0.3.x, где `requestRejection` удалён); при отсутствии обоих остаётся fallback loopback + `Sec-Fetch-Site`, но теперь с однократным предупреждением вместо тихой деградации (Fixes: #180).
+- Fix: `peerDependencies` для `@deepseek-ai/dsh-settings` включает `>=0.3.0-alpha.1 <0.4.0-0`, поэтому манифест не занижает поддержку 0.3.0-rc.1 (Fixes: #181).
+- Fix: апдейтер резолвит каталог профиля как `DSH_HOME || ~/.dsh`, не уходя в чужой профиль при нестандартном home (Fixes: #183).
+- Docs: в `docs/design/DESIGN.md` записаны цепочка доверия, назначение `GUARD_PRESETS` (эталон паритета с `CLIENT_PRESETS`, `test/presets-parity.test.js`) и статус `@internal`-хуков realpath-кэша (Fixes: #182).
+- Tests: добавлен `test/rc1-trust.test.js` — гейты `requestRejection`/`isTrustedRequest`, fail-closed при исключении, однократное предупреждение, отказ не-loopback, `DSH_HOME`.
+
+## 0.3.8 (2026-12-12)
+
+- Fix:  теперь покрывает предрелизы 0.3 явно (`>=0.2.1-rc.2 <0.4.0-0 || >=0.3.0-alpha.1 <0.4.0-0`). Прежний диапазон не включал `0.3.0-rc.1` по правилам semver для prerelease, из-за чего загрузчик dsh 0.3.0-rc.1 отсекал бандл.
 
 ## [0.3.6] - 2026-11-18
 
@@ -131,7 +151,7 @@
 
 ### Fixed
 - **Telemetry Route Security Boundary (#102)**: Integrated `getConnection(ctx)` and delegated request verification to DSH core service `connection.requestRejection(request)`. Enforced loopback and mandatory `sec-fetch-site` (`same-origin` or `none`) fallback when connection service is absent. Enforced `x-dsh-loop-guard: '1'` header and origin/host verification on POST telemetry reset, preventing unauthorized access or state reset from loopback/LAN bridges.
-- **Persistent Release Packaging & Clean Isolation (#101)**: Relocated production web profile tarball dependency to external persistent directory `/home/vadim/.dsh/artifacts/`. Replaced indiscriminate `rm -f *.tgz` in `clean` script with `scripts/clean-pack.mjs` to safeguard release tarballs from local repository cleanup. Added `scripts/pack-release.mjs` (`npm run pack:release`) to build, pack into persistent artifacts directory, and generate `.sha256` checksums.
+- **Persistent Release Packaging & Clean Isolation (#101)**: Relocated production web profile tarball dependency to the persistent DSH artifacts directory (`~/.dsh/artifacts/`). Replaced indiscriminate `rm -f *.tgz` in `clean` script with `scripts/clean-pack.mjs` to safeguard release tarballs from local repository cleanup. Added `scripts/pack-release.mjs` (`npm run pack:release`) to build, pack into persistent artifacts directory, and generate `.sha256` checksums.
 
 ## [0.2.21] - 2026-10-09
 

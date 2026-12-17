@@ -136,6 +136,12 @@ graph TD
 
 ---
 
+## ✅ 环境要求
+
+- DeepSeek Harness (`dsh`)，`engines.dsh` 范围：`>=0.2.1-rc.2 <0.4.0-0 || >=0.3.0-alpha.1 <0.4.0-0`。
+- Node.js 20+ 运行环境（随 DSH 提供）。
+- 仅可选更新检查与一键更新需要访问 npm registry。
+
 ## 📦 快速安装
 
 通过 DeepSeek Harness CLI 一键安装：
@@ -179,14 +185,14 @@ dsh-agent-loop-guard:
 | `strictTools` | `array` | `[]` | 受到更严格重复调用限制的敏感/修改类工具名称列表。 |
 | `strictToolLimit` | `number` | `3` | `strictTools` 列表中工具的最大允许重复次数。 |
 | `blockExactDuplicates` | `boolean` | `true` | 是否立即拦截结果毫无变化的连续相同调用。 |
-| `dryRunMode` | `boolean` | `false` | 审计模式：记录告警与遥测指标，但不实际拦截工具调用。 |
+| `dryRunMode` | `boolean` | `false` | 审计模式：仅记录告警与遥测指标，不实际拦截调用，也不修改工具结果。 |
 | `assistantOutputGuard` | `boolean` | `true` | 是否开启助手流式文本输出防死循环监测。 |
 | `maxRepeatedAssistantLines` | `number` | `5` | 触发输出中断的连续相同单行阈值。 |
 | `maxRepeatedAssistantBlocks` | `number` | `5` | 触发输出中断的连续重复段落阈值。 |
 | `maxAssistantBlockChars` | `number` | `16384` | 捕获用于段落指纹比对的最大字符数。 |
 | `pseudoToolCallThreshold` | `number` | `3` | 伪工具调用空转拦截阈值（连续回合数，0 表示禁用）。 |
-| `pseudoToolCallPatterns` | `array` | `[]` | 自定义伪工具调用文本检测正则表达式或关键词列表。 |
-| `stopPatterns` | `array` | `[]` | 自定义用户停止指令检测正则表达式或关键词列表。 |
+| `pseudoToolCallPatterns` | `array` | `[]` | 自定义 `/正则/flags` 模式或字面量关键词列表，用于检测伪工具调用。 |
+| `stopPatterns` | `array` | `[]` | 自定义 `/正则/flags` 模式或字面量关键词列表，用于检测用户停止指令。 |
 | `oscillationDetection` | `boolean` | `true` | 是否启用多工具交替循环检测（如 A ➔ B ➔ A ➔ B 乒乓震荡）。 |
 | `maxOscillationRepeats` | `number` | `3` | 触发交替循环拦截的最大重复次数（2-4 步序列）。 |
 | `payloadBloatGuard` | `boolean` | `true` | 超大结果防膨胀保护（自动截断过大输出）。 |
@@ -199,6 +205,7 @@ dsh-agent-loop-guard:
 | `maxReadsPerTarget` | `number` | `6` | 单回合针对单个文件的最大读取操作次数。 |
 | `maxEditsPerTarget` | `number` | `8` | 单回合针对单个文件的最大修改/写入操作次数。 |
 | `maxTargetAttempts` | `number` | `12` | 单回合针对单个文件的总操作次数上限。 |
+| `maxTargetDenialsBeforeEscalation` | `number` | `3` | 同一目标被配额拒绝的最大次数，达到后升级为仅文本模式。 |
 
 ---
 
