@@ -228,7 +228,7 @@ npm audit --omit=dev --audit-level=high
 
 ## 🖼️ Visual Verification
 
-![Agent Loop Guard settings card v0.3.10 — ready, validation error, and saved states](media/visual-verification.png)
+![Agent Loop Guard settings card v0.3.11 — ready, validation error, and saved states](media/visual-verification.png)
 
 ## 📄 License
 

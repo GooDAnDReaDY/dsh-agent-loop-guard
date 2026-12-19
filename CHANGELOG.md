@@ -1,4 +1,9 @@
 # Changelog
+## 0.3.11 (2026-12-19)
+
+- DSH 0.3 Desktop (#209): telemetry and one-click updater routes now honor the admitted owner Peer passed by the DSH 0.3 WebServer, so Desktop shell-forwarded requests without Origin/Referer/Sec-Fetch-Site are accepted; connection.admit() is used when present and legacy requestRejection/isTrustedRequest/loopback fallbacks remain.
+- Tests: added Desktop peer cases for read, telemetry POST reset header, updater header, non-owner peer, and non-local addresses.
+
 ## 0.3.10 (2026-12-17)
 
 - Security/Trust: апдейтер и `status()` используют цепочку `requestRejection → isTrustedRequest → loopback/private LAN` на DSH 0.3, LAN-обновление снова доступно; GET/HEAD `/update` защищены `isTrustedReadRequest` (Fixes: #185, #198).
