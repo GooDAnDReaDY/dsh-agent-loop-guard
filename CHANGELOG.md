@@ -1,3 +1,8 @@
+## 0.3.12 (2026-12-22)
+
+### Fixed
+- Updater validates package spec and registry URL and no longer spawns with shell:true (#211).
+
 # Changelog
 ## 0.3.11 (2026-12-19)
 
