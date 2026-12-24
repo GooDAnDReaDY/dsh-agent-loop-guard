@@ -1,6 +1,6 @@
 {
   "name": "@goodandready/dsh-agent-loop-guard",
-  "version": "0.3.12",
+  "version": "0.3.13",
   "description": "Fail-closed runtime tool-call loop guard for DeepSeek Harness.",
   "type": "module",
   "main": "lib/index.js",
@@ -11,14 +11,15 @@
     "./cordis.patch.yml": "./cordis.patch.yml"
   },
   "files": [
-    "lib",
+    "lib/",
     "cordis.patch.yml",
     "README.md",
     "README.ru.md",
     "README.zh.md",
     "CHANGELOG.md",
     "LICENSE",
-    "media/visual-verification.png"
+    "media/visual-verification.png",
+    "SECURITY.md"
   ],
   "scripts": {
     "test": "node --test",
@@ -26,7 +27,8 @@
     "build:client": "node scripts/build-client.mjs",
     "clean": "node scripts/clean-pack.mjs",
     "pack:release": "node scripts/pack-release.mjs",
-    "pack:check": "node scripts/pack-check.mjs"
+    "pack:check": "node scripts/pack-check.mjs",
+    "check:self": "node scripts/dsh-plugin-check.mjs --root ."
   },
   "dsh": {
     "bundle": {
@@ -64,6 +66,7 @@
     "semver": "^7.8.6"
   },
   "engines": {
-    "dsh": ">=0.2.1-rc.2 <0.4.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+    "dsh": ">=0.2.1-rc.2 <0.4.0-0 || >=0.3.0-alpha.1 <0.4.0-0",
+    "node": ">=22"
   }
 }
