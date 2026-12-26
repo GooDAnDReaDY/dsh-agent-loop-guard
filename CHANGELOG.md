@@ -1,3 +1,10 @@
+## [0.3.20] - 2026-12-26
+
+### Added
+- Snooze / Extend override route and runtime (#222): `/override` with telemetry-grade auth/CSRF, snooze dry-run timer, extend answerOnly clearance, resume, totalOverrides telemetry, UI controls and tuning hint.
+- Session Trace Replay & Diagnostic Export (#220): `lib/replay.js`, `scripts/replay-trace.mjs`, preset comparison report, sanitized diagnostic JSON export in Web UI.
+- Live Session Heat Strip (#235): `activeSessions` telemetry (cap 8, masked IDs, heatLevel) and accessible Web UI panel.
+
 ## [0.3.19] - 2026-12-26
 
 ### Added

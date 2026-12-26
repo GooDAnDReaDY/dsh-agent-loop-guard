@@ -273,3 +273,14 @@ npm run check
  
 * **开源许可证**: MIT © [GooDAnDReaDY](https://github.com/GooDAnDReaDY)
 * **更新历史**: 完整版本演进历史与特性发布记录详见 [CHANGELOG.md](CHANGELOG.md)。
+
+## 轨迹回放与诊断导出
+离线回放保存的 JSON/JSONL 会话轨迹，可使用任意预设或自定义配置：
+
+```bash
+node scripts/replay-trace.mjs trace.jsonl --preset balanced
+node scripts/replay-trace.mjs trace.jsonl --preset strict --json
+node scripts/replay-trace.mjs trace.jsonl --config config.json
+```
+
+支持事件：`turn`、`tool_call`（`name`、`args`、`callId`）、`tool_result`（`callId`、`result`）、`assistant_text`（`text`）。报告包含调用/回合总数、首次 Smart Steering、首次硬阻止（代码、原因、拒绝长度）、被阻止的调用与输出字符数，以及 Strict/Balanced/Autonomous 对比表。Web UI 遥测中的 **Copy Diagnostic JSON** 会复制脱敏诊断 JSON：插件版本、数值阈值、计数器与已脱敏事件（不含绝对路径、原始 session ID、参数或密钥）。

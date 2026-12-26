@@ -276,3 +276,13 @@ npm run check
 * **Лицензия**: MIT © [GooDAnDReaDY](https://github.com/GooDAnDReaDY)
 * **История изменений**: Подробная хронология всех релизов и миграций ведётся в [CHANGELOG.md](CHANGELOG.md).
 
+## Воспроизведение трасс и диагностический экспорт
+Офлайн-прогон сохранённой JSON/JSONL трассы через guard с любым пресетом или конфигом:
+
+```bash
+node scripts/replay-trace.mjs trace.jsonl --preset balanced
+node scripts/replay-trace.mjs trace.jsonl --preset strict --json
+node scripts/replay-trace.mjs trace.jsonl --config config.json
+```
+
+Поддерживаемые события: `turn`, `tool_call` (`name`, `args`, `callId`), `tool_result` (`callId`, `result`), `assistant_text` (`text`). Отчёт содержит число вызовов/ходов, первый Smart Steering, первый жёсткий блок (код, причина, длина отказа), предотвращённые вызовы/символы и сравнительную таблицу Strict/Balanced/Autonomous. Кнопка **Copy Diagnostic JSON** в телеметрии Web UI копирует обезличенный дамп: версия плагина, числовые пороги, счётчики и редакшенные инциденты (без абсолютных путей, сырых session ID, аргументов и секретов).

@@ -284,3 +284,13 @@ npm audit --omit=dev --audit-level=high
 * **License**: MIT © [GooDAnDReaDY](https://github.com/GooDAnDReaDY)
 * **Changelog**: Detailed release history and migration notes are maintained in [CHANGELOG.md](CHANGELOG.md).
 
+## Trace Replay & Diagnostic Export
+Replay a recorded JSON/JSONL session trace offline through the guard with any preset or custom config:
+
+```bash
+node scripts/replay-trace.mjs trace.jsonl --preset balanced
+node scripts/replay-trace.mjs trace.jsonl --preset strict --json
+node scripts/replay-trace.mjs trace.jsonl --config config.json
+```
+
+Supported events: `turn`, `tool_call` (`name`, `args`, `callId`), `tool_result` (`callId`, `result`), `assistant_text` (`text`). The report includes call/turn totals, first Smart Steering, first hard block (code, reason, response length), prevented calls/output chars, and a Strict/Balanced/Autonomous comparison table. In Web UI telemetry, **Copy Diagnostic JSON** copies a sanitized dump with plugin version, numeric thresholds, counters and redacted incidents (no absolute paths, raw session IDs, arguments or secrets).
