@@ -1,3 +1,11 @@
+## [0.3.16] - 2026-12-26
+
+### Added
+- Side-Effect & Mutation Guard (#226): `sideEffectTools`, `sideEffectShellPatterns`, `maxSideEffectCallsPerTurn`, `maxSideEffectDuplicates`, `LOOP_GUARD_SIDE_EFFECT_LIMIT`.
+- Tool/MCP Circuit Breaker (#231): `toolQuarantineErrorThreshold`, `toolQuarantineSec`, `mcp__<server>__*` grouping, injectable clock, `LOOP_GUARD_TOOL_QUARANTINE`.
+- Subagent Fan-Out & Recursion Guard (#225): `delegationToolNames`, `maxDelegationsPerTurn`, `maxDelegationDepth`, prompt-hash duplicate detection, `LOOP_GUARD_DELEGATION_LOOP`.
+- Presets, UI/locales, README tables and DESIGN updated; tests added.
+
 ## [0.3.15] - 2026-12-26
 
 ### Added

@@ -118,8 +118,20 @@ graph TD
 | `LOOP_GUARD_EDIT_OSCILLATION` | Правка файла возвращает его к уже виденному состоянию в этом ходе | `maxEditOscillationsPerTarget` (2) | Steering по цели, затем блокировка; телеметрия/инцидент |
 | `LOOP_GUARD_SCHEMA_THRASHING` | Повторяющиеся ошибки валидации схемы аргументов одного инструмента | `maxSchemaErrorsPerTool` (3) | Целевой steering, затем блокировка с подсказкой по схеме |
 | `LOOP_GUARD_WRITE_CHURN` | Повторные полные перезаписи превышают бюджет записи цели | `maxWriteCharsPerTargetPerTurn` (120000) | Steering, затем блокировка; также предупреждение об усечении |
+| `sideEffectTools` | `array` | `[]` | Имена/glob-шаблоны инструментов с высокорисковыми побочными эффектами. |
+| `sideEffectShellPatterns` | `array` | `[]` | Опциональные шаблоны опасных shell-команд. |
+| `maxSideEffectCallsPerTurn` | `number` | `5` | Максимум побочных вызовов за ход (0 = выключено). |
+| `maxSideEffectDuplicates` | `number` | `1` | Максимум идентичных побочных вызовов до немедленной блокировки (0 = выключено). |
+| `toolQuarantineErrorThreshold` | `number` | `3` | Подряд инфраструктурных ошибок до карантина инструмента/MCP (0 = выключено). |
+| `toolQuarantineSec` | `number` | `120` | Длительность карантина инструмента/MCP в секундах (макс. 1800). |
+| `delegationToolNames` | `array` | `["delegate","subagent","invoke_subagent","spawn_agent","task"]` | Имена инструментов делегирования субагентам. |
+| `maxDelegationsPerTurn` | `number` | `8` | Максимум делегирований субагентам за ход (0 = выключено). |
+| `maxDelegationDepth` | `number` | `3` | Максимум глубины рекурсии субагентов (0 = выключено). |
 | `LOOP_GUARD_REASONING_LOOP` | Повторяющиеся фразы в reasoning или `<think>` потоке | `maxRepeatedReasoningLines` (6) | Отменяет генерацию (dry-run только логирует) |
 | `LOOP_GUARD_REASONING_BUDGET` | Reasoning превысил бюджет символов за ход | `maxReasoningCharsPerTurn` (60000) | Отменяет генерацию (dry-run только логирует) |
+| `LOOP_GUARD_SIDE_EFFECT_LIMIT` | Дубликат/лимит/повтор ошибок высокорискового побочного вызова | `maxSideEffectCallsPerTurn` (5) / `maxSideEffectDuplicates` (1) | Немедленная блокировка |
+| `LOOP_GUARD_TOOL_QUARANTINE` | Инструмент или MCP-сервер в карантине после инфраструктурных ошибок | `toolQuarantineErrorThreshold` (3) | Отклоняет вызовы на `toolQuarantineSec` |
+| `LOOP_GUARD_DELEGATION_LOOP` | Превышены fan-out, дубликат промпта или глубина рекурсии | `maxDelegationsPerTurn` (8) / `maxDelegationDepth` (3) | Блокирует делегирование |
 | `reasoningOutputGuard` | `boolean` | `true` | Включить защиту от циклов и перерасхода reasoning/`<think>`. |
 | `maxRepeatedReasoningLines` | `number` | `6` | Максимум повторяющихся фраз рассуждений за ход до отмены (0 = выключено). |
 | `maxReasoningCharsPerTurn` | `number` | `60000` | Максимум символов reasoning за ход до отмены (0 = выключено). |

@@ -120,8 +120,20 @@ When a loop is detected, the guard rejects the call with structured diagnostics 
 | `LOOP_GUARD_EDIT_OSCILLATION` | File edit returns to a previously seen state in the current turn | `maxEditOscillationsPerTarget` (2) | Steers per target, then blocks; records telemetry/incident |
 | `LOOP_GUARD_SCHEMA_THRASHING` | Repeated argument schema validation errors on one tool | `maxSchemaErrorsPerTool` (3) | Targeted steering, then blocks with schema-specific guidance |
 | `LOOP_GUARD_WRITE_CHURN` | Repeated full-file rewrites exceed the per-target write budget | `maxWriteCharsPerTargetPerTurn` (120000) | Steering, then blocks; truncation warning also emitted |
+| `sideEffectTools` | `array` | `[]` | Tool name/glob patterns treated as high-risk side effects. |
+| `sideEffectShellPatterns` | `array` | `[]` | Optional shell command patterns treated as high-risk side effects. |
+| `maxSideEffectCallsPerTurn` | `number` | `5` | Maximum high-risk side-effect calls per turn (0 = disabled). |
+| `maxSideEffectDuplicates` | `number` | `1` | Maximum identical side-effect calls before immediate block (0 = disabled). |
+| `toolQuarantineErrorThreshold` | `number` | `3` | Consecutive infrastructure errors before tool/MCP quarantine (0 = disabled). |
+| `toolQuarantineSec` | `number` | `120` | Tool/MCP quarantine duration in seconds (max 1800). |
+| `delegationToolNames` | `array` | `["delegate","subagent","invoke_subagent","spawn_agent","task"]` | Tool names treated as subagent delegation. |
+| `maxDelegationsPerTurn` | `number` | `8` | Maximum subagent delegations per turn (0 = disabled). |
+| `maxDelegationDepth` | `number` | `3` | Maximum subagent recursion depth (0 = disabled). |
 | `LOOP_GUARD_REASONING_LOOP` | Repeated reasoning phrases inside reasoning or `<think>` stream | `maxRepeatedReasoningLines` (6) | Cancels generation (dry-run logs only) |
 | `LOOP_GUARD_REASONING_BUDGET` | Reasoning stream exceeds per-turn character budget | `maxReasoningCharsPerTurn` (60000) | Cancels generation (dry-run logs only) |
+| `LOOP_GUARD_SIDE_EFFECT_LIMIT` | Duplicate/capped/error-thrashing high-risk side-effect call | `maxSideEffectCallsPerTurn` (5) / `maxSideEffectDuplicates` (1) | Immediate high-risk block |
+| `LOOP_GUARD_TOOL_QUARANTINE` | Tool or MCP server quarantined after infrastructure errors | `toolQuarantineErrorThreshold` (3) | Rejects calls for `toolQuarantineSec` |
+| `LOOP_GUARD_DELEGATION_LOOP` | Delegation fan-out, duplicate prompt or recursion depth exceeded | `maxDelegationsPerTurn` (8) / `maxDelegationDepth` (3) | Blocks delegation attempt |
 | `reasoningOutputGuard` | `boolean` | `true` | Enable reasoning/`<think>` loop and budget guard. |
 | `maxRepeatedReasoningLines` | `number` | `6` | Maximum repeated reasoning phrases per turn before cancellation (0 = disabled). |
 | `maxReasoningCharsPerTurn` | `number` | `60000` | Maximum reasoning characters per turn before cancellation (0 = disabled). |
