@@ -139,6 +139,9 @@ When a loop is detected, the guard rejects the call with structured diagnostics 
 | `maxPostCompactionRereads` | `number` | `4` | Maximum unchanged file rereads after compaction/new turn before blocking (0 = disabled). |
 | `compactionDigestTtlSec` | `number` | `900` | Post-compaction read digest TTL in seconds. |
 | `contextPresetRules` | `array` | `[]` | Context-aware preset rules `workspace:<glob>=<preset>`, `channel:<glob>=<preset>`, `agent:<glob>=<preset>`. |
+| `customRules` | `array` | `[]` | Custom rules `toolGlob \| argPattern \| maxCalls [\| hint]` (max 32 rules, pattern length <= 256, ReDoS-safe matcher). |
+| `maxReflexiveChainDepth` | `number` | `0` | Max reflexive chain depth from untrusted tool output before steering/blocking (0 = disabled; Strict 5). |
+| `untrustedOutputTools` | `array` | `["web_fetch","web_search","http_get","browser_*","bash"]` | Tool globs whose output is treated as untrusted for the reflexive loop shield. |
 | `LOOP_GUARD_REASONING_LOOP` | Repeated reasoning phrases inside reasoning or `<think>` stream | `maxRepeatedReasoningLines` (6) | Cancels generation (dry-run logs only) |
 | `LOOP_GUARD_REASONING_BUDGET` | Reasoning stream exceeds per-turn character budget | `maxReasoningCharsPerTurn` (60000) | Cancels generation (dry-run logs only) |
 | `LOOP_GUARD_SIDE_EFFECT_LIMIT` | Duplicate/capped/error-thrashing high-risk side-effect call | `maxSideEffectCallsPerTurn` (5) / `maxSideEffectDuplicates` (1) | Immediate high-risk block |
@@ -149,6 +152,8 @@ When a loop is detected, the guard rejects the call with structured diagnostics 
 | `LOOP_GUARD_BURST_LIMIT` | Parallel overflow or sliding-minute call rate exceeded | `maxParallelToolCallsPerStep` (0) / `maxToolCallsPerMinute` (60) | Parallel non-latching reject; rate steering then block |
 | `LOOP_GUARD_CROSS_TURN_LOOP` | Repeated dead-end call from a previous turn | `crossTurnMemoryTurns` (0) / `crossTurnMemoryTtlSec` (600) | Steering then block |
 | `LOOP_GUARD_AMNESIA_REREAD` | Rereading unchanged targets after compaction/new turn | `maxPostCompactionRereads` (4) / `compactionDigestTtlSec` (900) | Steering then block |
+| `LOOP_GUARD_CUSTOM_RULE` | User-defined custom rule limit exceeded | `customRules` | Steering then block with custom hint |
+| `LOOP_GUARD_REFLEXIVE_LOOP` | Arguments copied from untrusted tool output chain | `maxReflexiveChainDepth` (0) / `untrustedOutputTools` | Steering then block |
 | `reasoningOutputGuard` | `boolean` | `true` | Enable reasoning/`<think>` loop and budget guard. |
 | `maxRepeatedReasoningLines` | `number` | `6` | Maximum repeated reasoning phrases per turn before cancellation (0 = disabled). |
 | `maxReasoningCharsPerTurn` | `number` | `60000` | Maximum reasoning characters per turn before cancellation (0 = disabled). |

@@ -137,6 +137,9 @@ graph TD
 | `maxPostCompactionRereads` | `number` | `4` | 压缩/新回合后未变更文件最大重读次数，超过后阻止（0 表示禁用）。 |
 | `compactionDigestTtlSec` | `number` | `900` | 压缩后读取摘要 TTL 秒。 |
 | `contextPresetRules` | `array` | `[]` | 上下文预设规则 `workspace:<glob>=<preset>`、`channel:<glob>=<preset>`、`agent:<glob>=<preset>`。 |
+| `customRules` | `array` | `[]` | 自定义规则 `toolGlob \| argPattern \| maxCalls [\| hint]`（最多 32 条，模板 <= 256，ReDoS 安全匹配）。 |
+| `maxReflexiveChainDepth` | `number` | `0` | 不可信输出引发的反射链最大深度，超过后引导/阻止（0 表示禁用；Strict 为 5）。 |
+| `untrustedOutputTools` | `array` | `["web_fetch","web_search","http_get","browser_*","bash"]` | 被视为不可信输出的工具 glob 列表。 |
 | `LOOP_GUARD_REASONING_LOOP` | 推理或 `<think>` 流中重复短语 | `maxRepeatedReasoningLines` (6) | 取消生成（dry-run 仅记录） |
 | `LOOP_GUARD_REASONING_BUDGET` | 单回合推理字符超出预算 | `maxReasoningCharsPerTurn` (60000) | 取消生成（dry-run 仅记录） |
 | `LOOP_GUARD_SIDE_EFFECT_LIMIT` | 重复/超限/连续错误的副作用调用 | `maxSideEffectCallsPerTurn` (5) / `maxSideEffectDuplicates` (1) | 立即拦截 |
@@ -147,6 +150,8 @@ graph TD
 | `LOOP_GUARD_BURST_LIMIT` | 并行超限或每分钟速率超限 | `maxParallelToolCallsPerStep` (0) / `maxToolCallsPerMinute` (60) | 并行直接非锁定拒绝；速率先引导后拦截 |
 | `LOOP_GUARD_CROSS_TURN_LOOP` | 重复上一回合的死胡同调用 | `crossTurnMemoryTurns` (0) / `crossTurnMemoryTtlSec` (600) | 先引导后阻止 |
 | `LOOP_GUARD_AMNESIA_REREAD` | 压缩/新回合后重读未变更目标 | `maxPostCompactionRereads` (4) / `compactionDigestTtlSec` (900) | 先引导后阻止 |
+| `LOOP_GUARD_CUSTOM_RULE` | 超过用户自定义规则限制 | `customRules` | 先引导后阻止并显示提示 |
+| `LOOP_GUARD_REFLEXIVE_LOOP` | 参数逐字复制自不可信工具输出链 | `maxReflexiveChainDepth` (0) / `untrustedOutputTools` | 先引导后阻止 |
 | `reasoningOutputGuard` | `boolean` | `true` | 启用推理/`<think>` 循环与预算守卫。 |
 | `maxRepeatedReasoningLines` | `number` | `6` | 单回合推理重复短语上限，超过后取消生成（0 表示禁用）。 |
 | `maxReasoningCharsPerTurn` | `number` | `60000` | 单回合推理字符上限，超过后取消生成（0 表示禁用）。 |

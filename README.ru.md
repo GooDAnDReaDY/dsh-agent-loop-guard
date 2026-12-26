@@ -137,6 +137,9 @@ graph TD
 | `maxPostCompactionRereads` | `number` | `4` | Максимум повторных чтений неизменённого файла после компакции/нового хода до блокировки (0 = выключено). |
 | `compactionDigestTtlSec` | `number` | `900` | TTL дайджеста прочитанных целей после компакции в секундах. |
 | `contextPresetRules` | `array` | `[]` | Контекстные правила пресетов `workspace:<glob>=<preset>`, `channel:<glob>=<preset>`, `agent:<glob>=<preset>`. |
+| `customRules` | `array` | `[]` | Пользовательские правила `toolGlob \| argPattern \| maxCalls [\| hint]` (до 32 правил, шаблон <= 256, ReDoS-безопасный матчер). |
+| `maxReflexiveChainDepth` | `number` | `0` | Максимальная глубина рефлексивной цепочки из недоверенного вывода до steering/блокировки (0 = выкл; в Strict — 5). |
+| `untrustedOutputTools` | `array` | `["web_fetch","web_search","http_get","browser_*","bash"]` | Glob-шаблоны инструментов, чей вывод считается недоверенным для reflexive shield. |
 | `LOOP_GUARD_REASONING_LOOP` | Повторяющиеся фразы в reasoning или `<think>` потоке | `maxRepeatedReasoningLines` (6) | Отменяет генерацию (dry-run только логирует) |
 | `LOOP_GUARD_REASONING_BUDGET` | Reasoning превысил бюджет символов за ход | `maxReasoningCharsPerTurn` (60000) | Отменяет генерацию (dry-run только логирует) |
 | `LOOP_GUARD_SIDE_EFFECT_LIMIT` | Дубликат/лимит/повтор ошибок высокорискового побочного вызова | `maxSideEffectCallsPerTurn` (5) / `maxSideEffectDuplicates` (1) | Немедленная блокировка |
@@ -147,6 +150,8 @@ graph TD
 | `LOOP_GUARD_BURST_LIMIT` | Превышен параллелизм или интенсивность за минуту | `maxParallelToolCallsPerStep` (0) / `maxToolCallsPerMinute` (60) | Параллельный отказ non-latching; rate — steering затем блок |
 | `LOOP_GUARD_CROSS_TURN_LOOP` | Повтор тупикового вызова с предыдущего хода | `crossTurnMemoryTurns` (0) / `crossTurnMemoryTtlSec` (600) | Steering, затем блокировка |
 | `LOOP_GUARD_AMNESIA_REREAD` | Повторное чтение неизменённых целей после компакции/нового хода | `maxPostCompactionRereads` (4) / `compactionDigestTtlSec` (900) | Steering, затем блокировка |
+| `LOOP_GUARD_CUSTOM_RULE` | Превышен лимит пользовательского правила | `customRules` | Steering, затем блокировка с подсказкой |
+| `LOOP_GUARD_REFLEXIVE_LOOP` | Аргументы скопированы из недоверенного вывода инструмента | `maxReflexiveChainDepth` (0) / `untrustedOutputTools` | Steering, затем блокировка |
 | `reasoningOutputGuard` | `boolean` | `true` | Включить защиту от циклов и перерасхода reasoning/`<think>`. |
 | `maxRepeatedReasoningLines` | `number` | `6` | Максимум повторяющихся фраз рассуждений за ход до отмены (0 = выключено). |
 | `maxReasoningCharsPerTurn` | `number` | `60000` | Максимум символов reasoning за ход до отмены (0 = выключено). |

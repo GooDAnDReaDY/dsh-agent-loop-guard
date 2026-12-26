@@ -1,3 +1,11 @@
+## [0.3.19] - 2026-12-26
+
+### Added
+- Custom Pattern Guard Rules (#237): `customRules`, safe glob/substring parser, per-turn counters, `LOOP_GUARD_CUSTOM_RULE`, live reload, limits.
+- Tool-Aware Steering Templates (#230): `classifyToolCategory` and category-specific recovery hints in violation guidance.
+- Tool-Output Reflexive Loop Shield (#238): `maxReflexiveChainDepth`, `untrustedOutputTools`, bounded 4 KB output window, `LOOP_GUARD_REFLEXIVE_LOOP`.
+- Presets/UI/locales/README/DESIGN updated; tests added.
+
 ## [0.3.18] - 2026-12-26
 
 ### Added
