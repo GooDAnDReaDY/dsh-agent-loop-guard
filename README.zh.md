@@ -116,6 +116,15 @@ graph TD
 | `LOOP_GUARD_STAGNATION` | 连续空/无进展结果，或长时间只读无进展序列 | `maxEmptyResultStreak` (6) / `maxReadOnlyStreak` (0) | 先智能引导，再拦截并记录遥测/事件（dry-run 不拦截） |
 | `LOOP_GUARD_NEAR_DUPLICATE` | 同一工具近似重复且结果不变/失败的调用序列 | `maxNearDuplicateCalls` (4) | 先智能引导，再拦截并记录遥测/事件 |
 | `LOOP_GUARD_EDIT_OSCILLATION` | 文件编辑回到本回合已出现过的状态 | `maxEditOscillationsPerTarget` (2) | 按目标引导，随后拦截并记录遥测/事件 |
+| `LOOP_GUARD_SCHEMA_THRASHING` | 同一工具反复出现参数模式校验错误 | `maxSchemaErrorsPerTool` (3) | 针对性引导后拦截并提示检查模式 |
+| `LOOP_GUARD_WRITE_CHURN` | 重复整文件覆盖超出单目标写入预算 | `maxWriteCharsPerTargetPerTurn` (120000) | 先引导再拦截，并提示可能截断 |
+| `LOOP_GUARD_REASONING_LOOP` | 推理或 `<think>` 流中重复短语 | `maxRepeatedReasoningLines` (6) | 取消生成（dry-run 仅记录） |
+| `LOOP_GUARD_REASONING_BUDGET` | 单回合推理字符超出预算 | `maxReasoningCharsPerTurn` (60000) | 取消生成（dry-run 仅记录） |
+| `reasoningOutputGuard` | `boolean` | `true` | 启用推理/`<think>` 循环与预算守卫。 |
+| `maxRepeatedReasoningLines` | `number` | `6` | 单回合推理重复短语上限，超过后取消生成（0 表示禁用）。 |
+| `maxReasoningCharsPerTurn` | `number` | `60000` | 单回合推理字符上限，超过后取消生成（0 表示禁用）。 |
+| `maxSchemaErrorsPerTool` | `number` | `3` | 单工具每回合参数模式校验错误上限（0 表示禁用）。 |
+| `maxWriteCharsPerTargetPerTurn` | `number` | `120000` | 单目标文件每回合写入字符上限（0 表示禁用）。 |
 
 ### 3. 流式文本防死循环机制
 

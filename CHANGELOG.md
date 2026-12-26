@@ -1,3 +1,11 @@
+## [0.3.15] - 2026-12-26
+
+### Added
+- Reasoning / `<think>` loop and budget guard (#224): `reasoningOutputGuard`, `maxRepeatedReasoningLines`, `maxReasoningCharsPerTurn`, codes `LOOP_GUARD_REASONING_LOOP` / `LOOP_GUARD_REASONING_BUDGET`.
+- Schema validation thrashing guard (#227): `maxSchemaErrorsPerTool`, targeted steering, `LOOP_GUARD_SCHEMA_THRASHING`; runtime errors stay in Error Thrashing.
+- Write churn / rewrite guard (#234): `maxWriteCharsPerTargetPerTurn`, truncation steering, `LOOP_GUARD_WRITE_CHURN`.
+- Presets, UI/locales, README tables and DESIGN updated; tests added for all three detectors.
+
 ## [0.3.14] - 2026-12-25
 
 ### Added

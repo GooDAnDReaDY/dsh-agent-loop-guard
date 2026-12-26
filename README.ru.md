@@ -116,6 +116,15 @@ graph TD
 | `LOOP_GUARD_STAGNATION` | Серия пустых/безрезультатных вызовов или затянувшаяся read-only серия без прогресса | `maxEmptyResultStreak` (6) / `maxReadOnlyStreak` (0) | Smart Steering, затем блокировка; телеметрия/инцидент (dry-run безопасен) |
 | `LOOP_GUARD_NEAR_DUPLICATE` | Серия почти одинаковых вызовов одного инструмента с неизменным/ошибочным исходом | `maxNearDuplicateCalls` (4) | Smart Steering, затем блокировка; телеметрия/инцидент |
 | `LOOP_GUARD_EDIT_OSCILLATION` | Правка файла возвращает его к уже виденному состоянию в этом ходе | `maxEditOscillationsPerTarget` (2) | Steering по цели, затем блокировка; телеметрия/инцидент |
+| `LOOP_GUARD_SCHEMA_THRASHING` | Повторяющиеся ошибки валидации схемы аргументов одного инструмента | `maxSchemaErrorsPerTool` (3) | Целевой steering, затем блокировка с подсказкой по схеме |
+| `LOOP_GUARD_WRITE_CHURN` | Повторные полные перезаписи превышают бюджет записи цели | `maxWriteCharsPerTargetPerTurn` (120000) | Steering, затем блокировка; также предупреждение об усечении |
+| `LOOP_GUARD_REASONING_LOOP` | Повторяющиеся фразы в reasoning или `<think>` потоке | `maxRepeatedReasoningLines` (6) | Отменяет генерацию (dry-run только логирует) |
+| `LOOP_GUARD_REASONING_BUDGET` | Reasoning превысил бюджет символов за ход | `maxReasoningCharsPerTurn` (60000) | Отменяет генерацию (dry-run только логирует) |
+| `reasoningOutputGuard` | `boolean` | `true` | Включить защиту от циклов и перерасхода reasoning/`<think>`. |
+| `maxRepeatedReasoningLines` | `number` | `6` | Максимум повторяющихся фраз рассуждений за ход до отмены (0 = выключено). |
+| `maxReasoningCharsPerTurn` | `number` | `60000` | Максимум символов reasoning за ход до отмены (0 = выключено). |
+| `maxSchemaErrorsPerTool` | `number` | `3` | Максимум ошибок валидации схемы на инструмент за ход до блокировки (0 = выключено). |
+| `maxWriteCharsPerTargetPerTurn` | `number` | `120000` | Максимум символов записи на целевой файл за ход (0 = выключено). |
 
 ### 3. Предотвращение зацикливания текстового вывода
 

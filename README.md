@@ -118,6 +118,15 @@ When a loop is detected, the guard rejects the call with structured diagnostics 
 | `LOOP_GUARD_STAGNATION` | Consecutive empty/no-progress results or an extended read-only streak without progress | `maxEmptyResultStreak` (6) / `maxReadOnlyStreak` (0) | Smart-steers, then blocks; records telemetry/incident (dry-run safe) |
 | `LOOP_GUARD_NEAR_DUPLICATE` | Series of near-duplicate calls of one tool with unchanged/failed outcomes | `maxNearDuplicateCalls` (4) | Smart-steers, then blocks; records telemetry/incident |
 | `LOOP_GUARD_EDIT_OSCILLATION` | File edit returns to a previously seen state in the current turn | `maxEditOscillationsPerTarget` (2) | Steers per target, then blocks; records telemetry/incident |
+| `LOOP_GUARD_SCHEMA_THRASHING` | Repeated argument schema validation errors on one tool | `maxSchemaErrorsPerTool` (3) | Targeted steering, then blocks with schema-specific guidance |
+| `LOOP_GUARD_WRITE_CHURN` | Repeated full-file rewrites exceed the per-target write budget | `maxWriteCharsPerTargetPerTurn` (120000) | Steering, then blocks; truncation warning also emitted |
+| `LOOP_GUARD_REASONING_LOOP` | Repeated reasoning phrases inside reasoning or `<think>` stream | `maxRepeatedReasoningLines` (6) | Cancels generation (dry-run logs only) |
+| `LOOP_GUARD_REASONING_BUDGET` | Reasoning stream exceeds per-turn character budget | `maxReasoningCharsPerTurn` (60000) | Cancels generation (dry-run logs only) |
+| `reasoningOutputGuard` | `boolean` | `true` | Enable reasoning/`<think>` loop and budget guard. |
+| `maxRepeatedReasoningLines` | `number` | `6` | Maximum repeated reasoning phrases per turn before cancellation (0 = disabled). |
+| `maxReasoningCharsPerTurn` | `number` | `60000` | Maximum reasoning characters per turn before cancellation (0 = disabled). |
+| `maxSchemaErrorsPerTool` | `number` | `3` | Maximum schema validation errors per tool per turn before blocking (0 = disabled). |
+| `maxWriteCharsPerTargetPerTurn` | `number` | `120000` | Maximum write characters per target file per turn (0 = disabled). |
 
 ### 3. Assistant Output Stream Guard
 
