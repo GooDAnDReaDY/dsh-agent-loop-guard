@@ -113,6 +113,9 @@ graph TD
 | `LOOP_GUARD_PSEUDO_TOOL_CALL` | Зацикливание на выводе псевдовызовов инструментов (`<invoke>` и др.) при 0 реальных вызовов | `pseudoToolCallThreshold` (3) | Чистая отмена сессии через `agent.cancel()` |
 | `LOOP_GUARD_OSCILLATION` | Циклическое чередование инструментов (пинг-понг / осцилляция вида A ➔ B ➔ A ➔ B) без изменения состояния | `maxOscillationRepeats` (3) | Пресекает колебательный цикл; направляет агента сменить стратегию |
 | `LOOP_GUARD_PAYLOAD_TRUNCATED` | Результат работы инструмента превысил лимит допустимого размера | `maxToolResultChars` (65536) | Безопасно усекает аномальный вывод (head + tail) с баннером рекомендаций; фиксирует в телеметрии |
+| `LOOP_GUARD_STAGNATION` | Серия пустых/безрезультатных вызовов или затянувшаяся read-only серия без прогресса | `maxEmptyResultStreak` (6) / `maxReadOnlyStreak` (0) | Smart Steering, затем блокировка; телеметрия/инцидент (dry-run безопасен) |
+| `LOOP_GUARD_NEAR_DUPLICATE` | Серия почти одинаковых вызовов одного инструмента с неизменным/ошибочным исходом | `maxNearDuplicateCalls` (4) | Smart Steering, затем блокировка; телеметрия/инцидент |
+| `LOOP_GUARD_EDIT_OSCILLATION` | Правка файла возвращает его к уже виденному состоянию в этом ходе | `maxEditOscillationsPerTarget` (2) | Steering по цели, затем блокировка; телеметрия/инцидент |
 
 ### 3. Предотвращение зацикливания текстового вывода
 
@@ -208,6 +211,11 @@ dsh-agent-loop-guard:
 | `maxEditsPerTarget` | `number` | `8` | Максимум операций изменения/записи одного целевого файла за ход. |
 | `maxTargetAttempts` | `number` | `12` | Суммарный лимит любых операций над целевым файлом за ход. |
 | `maxTargetDenialsBeforeEscalation` | `number` | `3` | Максимум повторных отказов по квоте одной цели до эскалации в режим только текста. |
+| `maxEmptyResultStreak` | `number` | `6` | Максимум подряд пустых/безрезультатных вызовов до stagnation steering/блокировки (0 = выключено). |
+| `maxReadOnlyStreak` | `number` | `0` | Максимум подряд read/search/inspect вызовов без прогресс-шага (0 = выключено; в Strict — 12). |
+| `maxNearDuplicateCalls` | `number` | `4` | Максимум почти одинаковых вызовов одного инструмента с неизменным/ошибочным исходом (0 = выключено). |
+| `fuzzySimilarityThreshold` | `number` | `0.85` | Порог сходства Jaccard для поиска почти дубликатов (0.5-0.99). |
+| `maxEditOscillationsPerTarget` | `number` | `2` | Максимум колебаний правок файла «туда-обратно» за ход до блокировки (0 = выключено). |
 
 ---
 

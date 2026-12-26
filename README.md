@@ -115,6 +115,9 @@ When a loop is detected, the guard rejects the call with structured diagnostics 
 | `LOOP_GUARD_PSEUDO_TOOL_CALL` | Consecutive completed turns outputting pseudo tool-call syntax (`<invoke>`, etc.) with 0 real tools | `pseudoToolCallThreshold` (3) | Cancels session cleanly via `agent.cancel()` |
 | `LOOP_GUARD_OSCILLATION` | Multi-tool alternating cycle (e.g. A ➔ B ➔ A ➔ B) repeated without state change | `maxOscillationRepeats` (3) | Blocks oscillating loop; provides actionable steering guidance |
 | `LOOP_GUARD_PAYLOAD_TRUNCATED` | Tool execution output exceeded maximum safe result size | `maxToolResultChars` (65536) | Safely truncates oversized payload (head + tail) with steering banner; records in telemetry |
+| `LOOP_GUARD_STAGNATION` | Consecutive empty/no-progress results or an extended read-only streak without progress | `maxEmptyResultStreak` (6) / `maxReadOnlyStreak` (0) | Smart-steers, then blocks; records telemetry/incident (dry-run safe) |
+| `LOOP_GUARD_NEAR_DUPLICATE` | Series of near-duplicate calls of one tool with unchanged/failed outcomes | `maxNearDuplicateCalls` (4) | Smart-steers, then blocks; records telemetry/incident |
+| `LOOP_GUARD_EDIT_OSCILLATION` | File edit returns to a previously seen state in the current turn | `maxEditOscillationsPerTarget` (2) | Steers per target, then blocks; records telemetry/incident |
 
 ### 3. Assistant Output Stream Guard
 
@@ -210,6 +213,11 @@ dsh-agent-loop-guard:
 | `maxEditsPerTarget` | `number` | `8` | Maximum edit or write operations allowed on a single target per turn. |
 | `maxTargetAttempts` | `number` | `12` | Maximum total tool operations allowed across all actions for a single target per turn. |
 | `maxTargetDenialsBeforeEscalation` | `number` | `3` | Maximum non-latching target-quota denials on the same target before escalating to text-only mode. |
+| `maxEmptyResultStreak` | `number` | `6` | Maximum consecutive empty/no-progress tool results before stagnation steering/block (0 = disabled). |
+| `maxReadOnlyStreak` | `number` | `0` | Maximum consecutive read/search/inspect calls without a progress step (0 = disabled; Strict preset uses 12). |
+| `maxNearDuplicateCalls` | `number` | `4` | Maximum near-duplicate calls of one tool with unchanged/failed outcomes before blocking (0 = disabled). |
+| `fuzzySimilarityThreshold` | `number` | `0.85` | Jaccard similarity threshold for near-duplicate detection (0.5-0.99). |
+| `maxEditOscillationsPerTarget` | `number` | `2` | Maximum edit-revert oscillations per target file per turn before blocking (0 = disabled). |
 
 ---
 

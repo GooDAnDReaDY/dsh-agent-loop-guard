@@ -1,3 +1,11 @@
+## [0.3.14] - 2026-12-25
+
+### Added
+- Stagnation guard (#216): empty-result and read-only streaks with `maxEmptyResultStreak` / `maxReadOnlyStreak`, Smart Steering before `LOOP_GUARD_STAGNATION`.
+- Fuzzy near-duplicate guard (#217): normalized trigram Jaccard similarity (`maxNearDuplicateCalls`, `fuzzySimilarityThreshold`) with `LOOP_GUARD_NEAR_DUPLICATE`.
+- Edit-revert / patch oscillation guard (#223): per-target SHA-256 edit state ring buffer (`maxEditOscillationsPerTarget`) with `LOOP_GUARD_EDIT_OSCILLATION`.
+- Presets, UI settings (en/zh), README tables and DESIGN updated for the new guards; dry-run telemetry support for all three detectors.
+
 ## [0.3.13] - 2026-12-24
 
 ### Added

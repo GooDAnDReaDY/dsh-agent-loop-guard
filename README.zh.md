@@ -113,6 +113,9 @@ graph TD
 | `LOOP_GUARD_PSEUDO_TOOL_CALL` | 连续 completed 回合输出伪工具调用语法（如 `<invoke>`）且 0 次真实工具调用 | `pseudoToolCallThreshold` (3) | 通过 `agent.cancel()` 安全中断当前会话 |
 | `LOOP_GUARD_OSCILLATION` | 多工具交替震荡循环（例如 A ➔ B ➔ A ➔ B 乒乓死循环）且无状态进展 | `maxOscillationRepeats` (3) | 拦截交替空转循环；提示智能体切换策略或直接回答 |
 | `LOOP_GUARD_PAYLOAD_TRUNCATED` | 工具返回结果字符数超出安全阈值 | `maxToolResultChars` (65536) | 安全截断过大输出（保留首尾）并注入引导提示；记录遥测且不中断工具执行 |
+| `LOOP_GUARD_STAGNATION` | 连续空/无进展结果，或长时间只读无进展序列 | `maxEmptyResultStreak` (6) / `maxReadOnlyStreak` (0) | 先智能引导，再拦截并记录遥测/事件（dry-run 不拦截） |
+| `LOOP_GUARD_NEAR_DUPLICATE` | 同一工具近似重复且结果不变/失败的调用序列 | `maxNearDuplicateCalls` (4) | 先智能引导，再拦截并记录遥测/事件 |
+| `LOOP_GUARD_EDIT_OSCILLATION` | 文件编辑回到本回合已出现过的状态 | `maxEditOscillationsPerTarget` (2) | 按目标引导，随后拦截并记录遥测/事件 |
 
 ### 3. 流式文本防死循环机制
 
@@ -206,6 +209,11 @@ dsh-agent-loop-guard:
 | `maxEditsPerTarget` | `number` | `8` | 单回合针对单个文件的最大修改/写入操作次数。 |
 | `maxTargetAttempts` | `number` | `12` | 单回合针对单个文件的总操作次数上限。 |
 | `maxTargetDenialsBeforeEscalation` | `number` | `3` | 同一目标被配额拒绝的最大次数，达到后升级为仅文本模式。 |
+| `maxEmptyResultStreak` | `number` | `6` | 连续空/无进展工具结果达到上限时触发停滞保护（0 表示禁用）。 |
+| `maxReadOnlyStreak` | `number` | `0` | 无进展只读/搜索/检查调用连续上限（0 表示禁用；Strict 预设为 12）。 |
+| `maxNearDuplicateCalls` | `number` | `4` | 同一工具近似重复且结果不变/失败的调用上限（0 表示禁用）。 |
+| `fuzzySimilarityThreshold` | `number` | `0.85` | 近似重复检测的 Jaccard 相似度阈值（0.5-0.99）。 |
+| `maxEditOscillationsPerTarget` | `number` | `2` | 单目标文件每回合编辑回退震荡上限（0 表示禁用）。 |
 
 ---
 
