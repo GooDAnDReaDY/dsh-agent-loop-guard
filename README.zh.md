@@ -127,11 +127,19 @@ graph TD
 | `delegationToolNames` | `array` | `["delegate","subagent","invoke_subagent","spawn_agent","task"]` | 子代理委派工具名称。 |
 | `maxDelegationsPerTurn` | `number` | `8` | 每回合子代理委派上限（0 表示禁用）。 |
 | `maxDelegationDepth` | `number` | `3` | 子代理递归深度上限（0 表示禁用）。 |
+| `perToolLimits` | `array` | `[]` | 按工具配额，格式 `tool=limit`（精确或 glob 模式，最长 glob 优先）。 |
+| `maxTurnToolResultChars` | `number` | `200000` | 单回合累计工具结果字符上限（0 表示禁用）。 |
+| `maxTurnDurationSec` | `number` | `0` | 单回合时长上限（秒，0 表示禁用；Strict 为 300）。 |
+| `maxParallelToolCallsPerStep` | `number` | `0` | 每步最大并行活跃工具调用数（0 表示禁用；Strict 为 8）。 |
+| `maxToolCallsPerMinute` | `number` | `60` | 60 秒滑动窗口内最大工具调用数（0 表示禁用）。 |
 | `LOOP_GUARD_REASONING_LOOP` | 推理或 `<think>` 流中重复短语 | `maxRepeatedReasoningLines` (6) | 取消生成（dry-run 仅记录） |
 | `LOOP_GUARD_REASONING_BUDGET` | 单回合推理字符超出预算 | `maxReasoningCharsPerTurn` (60000) | 取消生成（dry-run 仅记录） |
 | `LOOP_GUARD_SIDE_EFFECT_LIMIT` | 重复/超限/连续错误的副作用调用 | `maxSideEffectCallsPerTurn` (5) / `maxSideEffectDuplicates` (1) | 立即拦截 |
 | `LOOP_GUARD_TOOL_QUARANTINE` | 工具或 MCP 服务因基础设施错误进入隔离 | `toolQuarantineErrorThreshold` (3) | 隔离期内拒绝调用 |
 | `LOOP_GUARD_DELEGATION_LOOP` | 委派 fan-out、重复提示或递归深度超限 | `maxDelegationsPerTurn` (8) / `maxDelegationDepth` (3) | 阻止继续委派 |
+| `LOOP_GUARD_BUDGET_EXCEEDED` | 超出单回合工具结果体积或时长预算 | `maxTurnToolResultChars` (200000) / `maxTurnDurationSec` (0) | 75% 预警，随后 answerOnly 硬停止 |
+| `LOOP_GUARD_TOOL_QUOTA` | 达到单工具调用配额 | `perToolLimits` / `strictToolLimit` | 引导、非锁定拒绝、升级 |
+| `LOOP_GUARD_BURST_LIMIT` | 并行超限或每分钟速率超限 | `maxParallelToolCallsPerStep` (0) / `maxToolCallsPerMinute` (60) | 并行直接非锁定拒绝；速率先引导后拦截 |
 | `reasoningOutputGuard` | `boolean` | `true` | 启用推理/`<think>` 循环与预算守卫。 |
 | `maxRepeatedReasoningLines` | `number` | `6` | 单回合推理重复短语上限，超过后取消生成（0 表示禁用）。 |
 | `maxReasoningCharsPerTurn` | `number` | `60000` | 单回合推理字符上限，超过后取消生成（0 表示禁用）。 |

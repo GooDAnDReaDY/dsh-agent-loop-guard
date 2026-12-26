@@ -1,3 +1,11 @@
+## [0.3.17] - 2026-12-26
+
+### Added
+- Turn Budget Circuit Breaker (#218): `maxTurnToolResultChars`, `maxTurnDurationSec`, 75% steering warning, `LOOP_GUARD_BUDGET_EXCEEDED`.
+- Per-Tool Quotas (#219): `perToolLimits` (`tool=limit`, glob support, exact/glob/strict priority), `LOOP_GUARD_TOOL_QUOTA`.
+- Burst & Parallel Fan-Out Limiter (#232): `maxParallelToolCallsPerStep`, `maxToolCallsPerMinute`, sliding 60s window, `LOOP_GUARD_BURST_LIMIT`.
+- Presets, UI/locales, README tables and DESIGN updated; tests added.
+
 ## [0.3.16] - 2026-12-26
 
 ### Added

@@ -127,11 +127,19 @@ graph TD
 | `delegationToolNames` | `array` | `["delegate","subagent","invoke_subagent","spawn_agent","task"]` | Имена инструментов делегирования субагентам. |
 | `maxDelegationsPerTurn` | `number` | `8` | Максимум делегирований субагентам за ход (0 = выключено). |
 | `maxDelegationDepth` | `number` | `3` | Максимум глубины рекурсии субагентов (0 = выключено). |
+| `perToolLimits` | `array` | `[]` | Квоты по инструментам в формате `tool=limit` (точные или glob-шаблоны; самый длинный glob приоритетнее). |
+| `maxTurnToolResultChars` | `number` | `200000` | Максимум суммарных символов результатов инструментов за ход (0 = выключено). |
+| `maxTurnDurationSec` | `number` | `0` | Максимум длительности хода в секундах (0 = выключено; в Strict — 300). |
+| `maxParallelToolCallsPerStep` | `number` | `0` | Максимум одновременно активных вызовов инструментов на шаг (0 = выключено; в Strict — 8). |
+| `maxToolCallsPerMinute` | `number` | `60` | Максимум вызовов инструментов в скользящем окне 60 секунд (0 = выключено). |
 | `LOOP_GUARD_REASONING_LOOP` | Повторяющиеся фразы в reasoning или `<think>` потоке | `maxRepeatedReasoningLines` (6) | Отменяет генерацию (dry-run только логирует) |
 | `LOOP_GUARD_REASONING_BUDGET` | Reasoning превысил бюджет символов за ход | `maxReasoningCharsPerTurn` (60000) | Отменяет генерацию (dry-run только логирует) |
 | `LOOP_GUARD_SIDE_EFFECT_LIMIT` | Дубликат/лимит/повтор ошибок высокорискового побочного вызова | `maxSideEffectCallsPerTurn` (5) / `maxSideEffectDuplicates` (1) | Немедленная блокировка |
 | `LOOP_GUARD_TOOL_QUARANTINE` | Инструмент или MCP-сервер в карантине после инфраструктурных ошибок | `toolQuarantineErrorThreshold` (3) | Отклоняет вызовы на `toolQuarantineSec` |
 | `LOOP_GUARD_DELEGATION_LOOP` | Превышены fan-out, дубликат промпта или глубина рекурсии | `maxDelegationsPerTurn` (8) / `maxDelegationDepth` (3) | Блокирует делегирование |
+| `LOOP_GUARD_BUDGET_EXCEEDED` | Превышен бюджет объёма результатов или длительности хода | `maxTurnToolResultChars` (200000) / `maxTurnDurationSec` (0) | Предупреждение на 75%, затем жёсткий стоп answerOnly |
+| `LOOP_GUARD_TOOL_QUOTA` | Достигнута квота вызовов инструмента | `perToolLimits` / `strictToolLimit` | Steering, не-защёлкивающийся отказ, эскалация |
+| `LOOP_GUARD_BURST_LIMIT` | Превышен параллелизм или интенсивность за минуту | `maxParallelToolCallsPerStep` (0) / `maxToolCallsPerMinute` (60) | Параллельный отказ non-latching; rate — steering затем блок |
 | `reasoningOutputGuard` | `boolean` | `true` | Включить защиту от циклов и перерасхода reasoning/`<think>`. |
 | `maxRepeatedReasoningLines` | `number` | `6` | Максимум повторяющихся фраз рассуждений за ход до отмены (0 = выключено). |
 | `maxReasoningCharsPerTurn` | `number` | `60000` | Максимум символов reasoning за ход до отмены (0 = выключено). |
