@@ -1,3 +1,10 @@
+## [0.3.18] - 2026-12-26
+
+### Added
+- Cross-Turn Failure Memory (#221): session LRU dead-end memory, `crossTurnMemoryTurns` (0 default, Strict 3), `crossTurnMemoryTtlSec` (600), steering then `LOOP_GUARD_CROSS_TURN_LOOP`.
+- Post-Compaction Amnesia Guard (#233): session read digest LRU 64, `maxPostCompactionRereads` (4), `compactionDigestTtlSec` (900), `LOOP_GUARD_AMNESIA_REREAD`.
+- Context-Aware Presets (#229): `contextPresetRules` matching workspace/channel/agent, effective preset telemetry, presets/UI/locales/docs/tests.
+
 ## [0.3.17] - 2026-12-26
 
 ### Added
