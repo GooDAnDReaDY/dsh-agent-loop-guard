@@ -140,6 +140,10 @@ graph TD
 | `customRules` | `array` | `[]` | 自定义规则 `toolGlob \| argPattern \| maxCalls [\| hint]`（最多 32 条，模板 <= 256，ReDoS 安全匹配）。 |
 | `maxReflexiveChainDepth` | `number` | `0` | 不可信输出引发的反射链最大深度，超过后引导/阻止（0 表示禁用；Strict 为 5）。 |
 | `untrustedOutputTools` | `array` | `["web_fetch","web_search","http_get","browser_*","bash"]` | 被视为不可信输出的工具 glob 列表。 |
+| `auditLogPath` | `string` | `''` | 轮转 JSONL 审计日志路径（留空表示禁用；禁止控制字符和 `..`）。 |
+| `auditLogMaxBytes` | `number` | `1048576` | 下一条记录超过该大小时轮转到 `.1`。 |
+| `alertWebhookUrl` | `string` | `''` | 硬阻止告警 Webhook URL（`https://` 或回环/内网 `http://`；每会话 30 秒去抖）。 |
+| `enableMetricsEndpoint` | `boolean` | `false` | 对回环/内网客户端开放只读 Prometheus `/metrics`。 |
 | `LOOP_GUARD_REASONING_LOOP` | 推理或 `<think>` 流中重复短语 | `maxRepeatedReasoningLines` (6) | 取消生成（dry-run 仅记录） |
 | `LOOP_GUARD_REASONING_BUDGET` | 单回合推理字符超出预算 | `maxReasoningCharsPerTurn` (60000) | 取消生成（dry-run 仅记录） |
 | `LOOP_GUARD_SIDE_EFFECT_LIMIT` | 重复/超限/连续错误的副作用调用 | `maxSideEffectCallsPerTurn` (5) / `maxSideEffectDuplicates` (1) | 立即拦截 |
@@ -284,3 +288,14 @@ node scripts/replay-trace.mjs trace.jsonl --config config.json
 ```
 
 支持事件：`turn`、`tool_call`（`name`、`args`、`callId`）、`tool_result`（`callId`、`result`）、`assistant_text`（`text`）。报告包含调用/回合总数、首次 Smart Steering、首次硬阻止（代码、原因、拒绝长度）、被阻止的调用与输出字符数，以及 Strict/Balanced/Autonomous 对比表。Web UI 遥测中的 **Copy Diagnostic JSON** 会复制脱敏诊断 JSON：插件版本、数值阈值、计数器与已脱敏事件（不含绝对路径、原始 session ID、参数或密钥）。
+
+## Prometheus 指标
+设置 `enableMetricsEndpoint: true` 后开放只读 Prometheus/OpenMetrics 指标 `/api/@goodandready/dsh-agent-loop-guard/metrics`（仅 GET、仅回环/内网，执行 DSH 核心连接门禁；关闭时 404，不可信来源 403）。导出指标：`dsh_loop_guard_violations_total{code}`、`dsh_loop_guard_steering_total`、`dsh_loop_guard_truncations_total`、`dsh_loop_guard_active_sessions`、`dsh_loop_guard_info{version}`。
+
+```yaml
+scrape_configs:
+  - job_name: dsh-agent-loop-guard
+    metrics_path: /api/@goodandready/dsh-agent-loop-guard/metrics
+    static_configs:
+      - targets: ['127.0.0.1:3080']
+```

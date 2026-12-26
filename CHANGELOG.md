@@ -1,3 +1,11 @@
+## [0.3.21] - 2026-12-26
+
+### Added
+- Persistent rotating JSONL audit log with sanitized entries and async error handling (#228).
+- Webhook hard-block alerts with URL validation, 30s per-session debounce and 5s timeout (#228).
+- Optional Prometheus / OpenMetrics `/metrics` endpoint with fail-closed config and loopback/private LAN access control (#236).
+- Config/UI/locales/README updates and tests.
+
 ## [0.3.20] - 2026-12-26
 
 ### Added

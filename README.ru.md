@@ -140,6 +140,10 @@ graph TD
 | `customRules` | `array` | `[]` | Пользовательские правила `toolGlob \| argPattern \| maxCalls [\| hint]` (до 32 правил, шаблон <= 256, ReDoS-безопасный матчер). |
 | `maxReflexiveChainDepth` | `number` | `0` | Максимальная глубина рефлексивной цепочки из недоверенного вывода до steering/блокировки (0 = выкл; в Strict — 5). |
 | `untrustedOutputTools` | `array` | `["web_fetch","web_search","http_get","browser_*","bash"]` | Glob-шаблоны инструментов, чей вывод считается недоверенным для reflexive shield. |
+| `auditLogPath` | `string` | `''` | Путь ротируемого JSONL аудит-лога (пусто = выкл; без управляющих символов и `..`). |
+| `auditLogMaxBytes` | `number` | `1048576` | Ротация JSONL в `.1`, когда следующая строка превысит размер. |
+| `alertWebhookUrl` | `string` | `''` | URL webhook для жёстких блокировок (`https://` или loopback/private LAN `http://`; debounce 30с на сессию). |
+| `enableMetricsEndpoint` | `boolean` | `false` | Включить read-only Prometheus `/metrics` для loopback/private LAN. |
 | `LOOP_GUARD_REASONING_LOOP` | Повторяющиеся фразы в reasoning или `<think>` потоке | `maxRepeatedReasoningLines` (6) | Отменяет генерацию (dry-run только логирует) |
 | `LOOP_GUARD_REASONING_BUDGET` | Reasoning превысил бюджет символов за ход | `maxReasoningCharsPerTurn` (60000) | Отменяет генерацию (dry-run только логирует) |
 | `LOOP_GUARD_SIDE_EFFECT_LIMIT` | Дубликат/лимит/повтор ошибок высокорискового побочного вызова | `maxSideEffectCallsPerTurn` (5) / `maxSideEffectDuplicates` (1) | Немедленная блокировка |
@@ -286,3 +290,14 @@ node scripts/replay-trace.mjs trace.jsonl --config config.json
 ```
 
 Поддерживаемые события: `turn`, `tool_call` (`name`, `args`, `callId`), `tool_result` (`callId`, `result`), `assistant_text` (`text`). Отчёт содержит число вызовов/ходов, первый Smart Steering, первый жёсткий блок (код, причина, длина отказа), предотвращённые вызовы/символы и сравнительную таблицу Strict/Balanced/Autonomous. Кнопка **Copy Diagnostic JSON** в телеметрии Web UI копирует обезличенный дамп: версия плагина, числовые пороги, счётчики и редакшенные инциденты (без абсолютных путей, сырых session ID, аргументов и секретов).
+
+## Метрики Prometheus
+Включите `enableMetricsEndpoint: true`, чтобы открыть read-only метрики Prometheus/OpenMetrics по адресу `/api/@goodandready/dsh-agent-loop-guard/metrics` (только GET, только loopback/private LAN, проверка core DSH connection gate; 404 при выключенном, 403 для недоверенных). Метрики: `dsh_loop_guard_violations_total{code}`, `dsh_loop_guard_steering_total`, `dsh_loop_guard_truncations_total`, `dsh_loop_guard_active_sessions`, `dsh_loop_guard_info{version}`.
+
+```yaml
+scrape_configs:
+  - job_name: dsh-agent-loop-guard
+    metrics_path: /api/@goodandready/dsh-agent-loop-guard/metrics
+    static_configs:
+      - targets: ['127.0.0.1:3080']
+```

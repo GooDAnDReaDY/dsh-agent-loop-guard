@@ -142,6 +142,10 @@ When a loop is detected, the guard rejects the call with structured diagnostics 
 | `customRules` | `array` | `[]` | Custom rules `toolGlob \| argPattern \| maxCalls [\| hint]` (max 32 rules, pattern length <= 256, ReDoS-safe matcher). |
 | `maxReflexiveChainDepth` | `number` | `0` | Max reflexive chain depth from untrusted tool output before steering/blocking (0 = disabled; Strict 5). |
 | `untrustedOutputTools` | `array` | `["web_fetch","web_search","http_get","browser_*","bash"]` | Tool globs whose output is treated as untrusted for the reflexive loop shield. |
+| `auditLogPath` | `string` | `''` | Optional rotating JSONL audit log path (empty = disabled; no control chars or `..`). |
+| `auditLogMaxBytes` | `number` | `1048576` | Rotate audit JSONL to `.1` when the next line would exceed this size. |
+| `alertWebhookUrl` | `string` | `''` | Hard-block webhook URL (`https://` or loopback/private LAN `http://`; 30s per-session debounce). |
+| `enableMetricsEndpoint` | `boolean` | `false` | Expose read-only Prometheus `/metrics` endpoint to loopback/private LAN clients. |
 | `LOOP_GUARD_REASONING_LOOP` | Repeated reasoning phrases inside reasoning or `<think>` stream | `maxRepeatedReasoningLines` (6) | Cancels generation (dry-run logs only) |
 | `LOOP_GUARD_REASONING_BUDGET` | Reasoning stream exceeds per-turn character budget | `maxReasoningCharsPerTurn` (60000) | Cancels generation (dry-run logs only) |
 | `LOOP_GUARD_SIDE_EFFECT_LIMIT` | Duplicate/capped/error-thrashing high-risk side-effect call | `maxSideEffectCallsPerTurn` (5) / `maxSideEffectDuplicates` (1) | Immediate high-risk block |
@@ -294,3 +298,14 @@ node scripts/replay-trace.mjs trace.jsonl --config config.json
 ```
 
 Supported events: `turn`, `tool_call` (`name`, `args`, `callId`), `tool_result` (`callId`, `result`), `assistant_text` (`text`). The report includes call/turn totals, first Smart Steering, first hard block (code, reason, response length), prevented calls/output chars, and a Strict/Balanced/Autonomous comparison table. In Web UI telemetry, **Copy Diagnostic JSON** copies a sanitized dump with plugin version, numeric thresholds, counters and redacted incidents (no absolute paths, raw session IDs, arguments or secrets).
+
+## Prometheus Metrics
+Set `enableMetricsEndpoint: true` to expose read-only Prometheus/OpenMetrics text metrics at `/api/@goodandready/dsh-agent-loop-guard/metrics` (GET only, loopback and private LAN only, core DSH request gate enforced; returns 404 while disabled and 403 for untrusted sources). Exported metrics: `dsh_loop_guard_violations_total{code}`, `dsh_loop_guard_steering_total`, `dsh_loop_guard_truncations_total`, `dsh_loop_guard_active_sessions`, `dsh_loop_guard_info{version}`.
+
+```yaml
+scrape_configs:
+  - job_name: dsh-agent-loop-guard
+    metrics_path: /api/@goodandready/dsh-agent-loop-guard/metrics
+    static_configs:
+      - targets: ['127.0.0.1:3080']
+```
