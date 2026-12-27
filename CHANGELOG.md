@@ -1,3 +1,13 @@
+## [0.3.22] - 2026-12-27
+
+### Compatibility
+- DSH `0.4.0-rc.1`: `engines.dsh` and `@deepseek-ai/dsh-settings` peer range extended with `>=0.4.0-rc.1 <0.5.0-0` while keeping 0.2/0.3 support (#252).
+- Verified DSH 0.4 contracts: `agent/pre-step`, `tools/execute`, `tools/result`, `session/event`, `session/disposed`, `ctx.tools.guard()`, settings configure/describe, `webServer.register`, `connection.admit`, client `configForms` and `plugins.row.config`/`plugins.item`.
+- Updated README Requirements and release documentation.
+
+### Tests
+- Added semver compatibility and slot-contract regression coverage.
+
 ## [0.3.21] - 2026-12-26
 
 ### Added

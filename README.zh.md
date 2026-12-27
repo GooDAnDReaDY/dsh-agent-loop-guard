@@ -186,7 +186,7 @@ graph TD
 
 ## ✅ 环境要求
 
-- DeepSeek Harness (`dsh`)，`engines.dsh` 范围：`>=0.2.1-rc.2 <0.4.0-0 || >=0.3.0-alpha.1 <0.4.0-0`。
+- DeepSeek Harness (`dsh`)，`engines.dsh` 范围：`>=0.2.1-rc.2 <0.4.0-0 || >=0.3.0-alpha.1 <0.4.0-0 || >=0.4.0-rc.1 <0.5.0-0`。
 - Node.js 20+ 运行环境（随 DSH 提供）。
 - 仅可选更新检查与一键更新需要访问 npm registry。
 
