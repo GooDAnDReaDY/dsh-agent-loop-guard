@@ -1,3 +1,12 @@
+## [0.3.23] - 2026-12-31
+
+### Fixed
+- Fuzzy near-duplicate guard no longer blocks legitimate batches of distinct numbered files, e.g. `read_image` over `01.jpg`..`08.jpg` (GitHub #5, #254).
+- Added `fuzzyExemptTools` (glob list, default `["read_image"]`): matching tools skip only the `LOOP_GUARD_NEAR_DUPLICATE` branch; exact duplicate/repeat group, error thrashing, target quota and budget guards stay active.
+
+### Tests
+- Regression coverage for distinct image batches, non-exempt tools, custom/empty exemption lists and exact-duplicate protection.
+
 ## [0.3.22] - 2026-12-27
 
 ### Compatibility

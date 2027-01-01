@@ -262,6 +262,7 @@ dsh-agent-loop-guard:
 | `maxReadOnlyStreak` | `number` | `0` | Maximum consecutive read/search/inspect calls without a progress step (0 = disabled; Strict preset uses 12). |
 | `maxNearDuplicateCalls` | `number` | `4` | Maximum near-duplicate calls of one tool with unchanged/failed outcomes before blocking (0 = disabled). |
 | `fuzzySimilarityThreshold` | `number` | `0.85` | Jaccard similarity threshold for near-duplicate detection (0.5-0.99). |
+| `fuzzyExemptTools` | `array` | `["read_image"]` | Tool names/globs whose calls differ by content and are exempt from the fuzzy near-duplicate guard (exact duplicate, quota and budget guards still apply). |
 | `maxEditOscillationsPerTarget` | `number` | `2` | Maximum edit-revert oscillations per target file per turn before blocking (0 = disabled). |
 
 ---

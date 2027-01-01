@@ -258,6 +258,7 @@ dsh-agent-loop-guard:
 | `maxReadOnlyStreak` | `number` | `0` | 无进展只读/搜索/检查调用连续上限（0 表示禁用；Strict 预设为 12）。 |
 | `maxNearDuplicateCalls` | `number` | `4` | 同一工具近似重复且结果不变/失败的调用上限（0 表示禁用）。 |
 | `fuzzySimilarityThreshold` | `number` | `0.85` | 近似重复检测的 Jaccard 相似度阈值（0.5-0.99）。 |
+| `fuzzyExemptTools` | `array` | `["read_image"]` | 调用由内容区分、不受近似重复模糊检测限制的工具名称/glob 模式（完全重复、配额与预算保护仍然生效）。 |
 | `maxEditOscillationsPerTarget` | `number` | `2` | 单目标文件每回合编辑回退震荡上限（0 表示禁用）。 |
 
 ---
